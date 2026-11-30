@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import axiosClient from '../../lib/axios';
+import { formatPrice } from '../../lib/format';
 
 type OrderLine = {
   id: number;
@@ -88,7 +89,7 @@ export default function OrdersPage() {
               <span>
                 {line.quantity} × {line.dish.name}
               </span>
-              <span>{(Number(line.unit_price) * line.quantity).toFixed(2)} €</span>
+              <span>{formatPrice(Number(line.unit_price) * line.quantity)}</span>
             </div>
           ))}
 
@@ -96,7 +97,7 @@ export default function OrdersPage() {
             <p className="mt-2 text-sm italic text-gray-600">Remarque : {order.notes}</p>
           )}
           <p className="mt-3 text-right font-bold">
-            Total : {Number(order.total_amount).toFixed(2)} €
+            Total : {formatPrice(order.total_amount)}
           </p>
         </div>
       ))}

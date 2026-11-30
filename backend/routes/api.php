@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\DishController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\StatsController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +18,8 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['index']);
     Route::apiResource('dishes', DishController::class)->except(['index']);
     Route::post('dishes/{dish}/image', [DishController::class, 'uploadImage']);
+    Route::get('stats', [StatsController::class, 'index']);
+    Route::apiResource('users', UserController::class)->except(['show']);
 });
 
 // Routes pour les commandes

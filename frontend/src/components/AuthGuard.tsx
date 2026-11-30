@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import axiosClient from '../lib/axios';
+import ToastProvider from './ToastProvider';
 
 type User = {
   id: number;
@@ -68,7 +69,7 @@ export default function AuthGuard({
           Déconnexion
         </button>
       </div>
-      {children}
+      <ToastProvider>{children}</ToastProvider>
     </>
   );
 }

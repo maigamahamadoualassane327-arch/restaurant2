@@ -16,7 +16,7 @@ class OrderController extends Controller
 {
     $user = $request->user();
 
-    $query = Order::with(['user', 'orderItems.dish'])->latest();
+    $query = Order::with(['user:id,name', 'orderItems.dish'])->latest();
 
     // Un client ne voit que ses propres commandes
     if ($user->role === 'client') {
@@ -92,7 +92,7 @@ class OrderController extends Controller
         abort(403);
     }
 
-    return response()->json($order->load(['user', 'orderItems.dish']));
+    return response()->json($order->load(['user:id,name', 'orderItems.dish']));
 } 
 
     // Mettre à jour le statut d'une commande (ex: le cuisinier passe de 'pending' à 'preparing' ou 'ready')

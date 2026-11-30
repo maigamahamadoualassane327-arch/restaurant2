@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { extractError } from '../../../lib/errors';
 import axiosClient, { imageUrl } from '../../../lib/axios';
+import { formatPrice } from '../../../lib/format';
 
 type Dish = {
   id: number;
@@ -22,22 +24,6 @@ type Category = {
 
 const emptyForm = { name: '', description: '', price: '', category_id: '' };
 
-const extractError = (err: unknown): string => {
-  const res = (
-    err as {
-      response?: {
-        status?: number;
-        data?: { message?: string; errors?: Record<string, string[]> };
-      };
-    }
-  ).response;
-  if (res?.status === 401) return 'Session expirée : reconnectez-vous.';
-  if (res?.status === 403) return "Action réservée à l'administrateur.";
-  const first = res?.data?.errors
-    ? Object.values(res.data.errors)[0]?.[0]
-    : undefined;
-  return first ?? res?.data?.message ?? 'Une erreur est survenue.';
-};
 
 export default function AdminDishesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -87,7 +73,7 @@ export default function AdminDishesPage() {
         const payload = {
           name: form.name.trim(),
           description: form.description.trim() || null,
-          price: form.price,
+         price: Math.round(Number(form.price)),
           category_id: Number(form.category_id),
         };
         if (editingId) {
@@ -106,7 +92,7 @@ export default function AdminDishesPage() {
     setForm({
       name: dish.name,
       description: dish.description ?? '',
-      price: String(dish.price),
+      price: String(Math.round(Number(dish.price))),
       category_id: String(dish.category_id),
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -180,10 +166,10 @@ export default function AdminDishesPage() {
           <input
             type="number"
             min="0"
-            step="0.01"
+            step="1"
             value={form.price}
             onChange={(e) => setForm({ ...form, price: e.target.value })}
-            placeholder="Prix (€)"
+            placeholder="Prix (FCFA)"
             className="rounded border bg-white p-2 text-black"
           />
           <input
@@ -234,7 +220,7 @@ export default function AdminDishesPage() {
             <div>
               <span className="font-medium">{dish.name}</span>
               <span className="ml-2 text-sm text-gray-500">
-                {dish.categoryName} · {Number(dish.price).toFixed(2)} €
+               {dish.categoryName} · {formatPrice(dish.price)}
               </span>
               {!dish.is_available && (
                 <span className="ml-2 rounded bg-gray-200 px-2 py-0.5 text-xs text-gray-700">

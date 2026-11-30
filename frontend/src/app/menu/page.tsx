@@ -3,12 +3,15 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import axiosClient, { imageUrl } from '../../lib/axios';
+import { extractError } from '../../lib/errors';
+import { formatPrice } from '../../lib/format';
 
 type Dish = {
   id: number;
   name: string;
   description: string | null;
   price: string | number;
+  is_available: boolean;
   image: string | null;
 };
 
@@ -87,11 +90,7 @@ export default function MenuPage() {
       setOrderMessage('Commande envoyée ! Merci.');
     } catch (err) {
       const status = (err as { response?: { status?: number } }).response?.status;
-      setOrderError(
-        status === 401
-          ? 'Vous devez être connecté pour commander (page /login).'
-          : "Impossible d'envoyer la commande."
-      );
+      setOrderError(extractError(err));
     } finally {
       setOrdering(false);
     }
@@ -126,7 +125,7 @@ export default function MenuPage() {
     Mes commandes
    </Link>
     <span className="rounded-full bg-black px-4 py-1 text-sm text-white">
-    Panier : {itemCount} · {total.toFixed(2)} €
+   Panier : {itemCount} · {formatPrice(total)}
     </span>
     </div>
       </div>
@@ -164,7 +163,7 @@ export default function MenuPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {category.dishes.map((dish) => (
               <div key={dish.id} className="rounded-lg border p-4 shadow-sm">
-                
+                 
                 {dish.image && (
                <img
                src={imageUrl(dish.image)}
@@ -176,7 +175,7 @@ export default function MenuPage() {
                 <div className="flex justify-between">
                   <h3 className="font-medium">{dish.name}</h3>
                   <span className="font-semibold">
-                    {Number(dish.price).toFixed(2)} €
+                   {formatPrice(dish.price)}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-gray-600">{dish.description}</p>
@@ -210,14 +209,14 @@ export default function MenuPage() {
                   <button onClick={() => addToCart(dish)} className="rounded border px-3">
                     +
                   </button>
-                  <span className="w-20 text-right font-medium">
-                    {(Number(dish.price) * quantity).toFixed(2)} €
+                  <span className="w-28 text-right font-medium">
+                   {formatPrice(Number(dish.price) * quantity)}
                   </span>
                 </div>
               </div>
             ))}
             <p className="mt-4 text-right text-lg font-bold">
-              Total : {total.toFixed(2)} €
+             Total : {formatPrice(total)}
             </p>
 
             <textarea

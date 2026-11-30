@@ -12,17 +12,24 @@ class MenuSeeder extends Seeder
     {
         $menu = [
             'Entrées' => [
-                ['Salade César', 'Poulet grillé, croûtons, parmesan', 8.50],
-                ['Soupe du jour', 'Soupe maison de saison', 6.00],
-            ],
+              ['Salade César', 'Poulet grillé, croûtons, parmesan', 3000],
+              ['Soupe du jour', 'Soupe maison de saison', 2000],
+
+           ],
+
             'Plats' => [
-                ['Burger maison', 'Bœuf, cheddar, frites', 14.00],
-                ['Pizza Margherita', 'Tomate, mozzarella, basilic', 12.00],
+
+             ['Burger maison', 'Bœuf, cheddar, frites', 4500],
+             ['Pizza Margherita', 'Tomate, mozzarella, basilic', 5000],
+
             ],
+
             'Desserts' => [
-                ['Tiramisu', 'Mascarpone et café', 6.50],
-                ['Fondant au chocolat', 'Coulant, servi chaud', 7.00],
-            ],
+
+               ['Tiramisu', 'Mascarpone et café', 2500],
+               ['Fondant au chocolat', 'Coulant, servi chaud', 2500],
+               
+             ],
         ];
 
         foreach ($menu as $categoryName => $dishes) {

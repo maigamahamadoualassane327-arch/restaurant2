@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { extractError } from '../../../lib/errors';
 import axiosClient from '../../../lib/axios';
 
 type Category = {
@@ -10,22 +11,7 @@ type Category = {
   dishes: { id: number }[];
 };
 
-const extractError = (err: unknown): string => {
-  const res = (
-    err as {
-      response?: {
-        status?: number;
-        data?: { message?: string; errors?: Record<string, string[]> };
-      };
-    }
-  ).response;
-  if (res?.status === 401) return 'Session expirée : reconnectez-vous.';
-  if (res?.status === 403) return "Action réservée à l'administrateur.";
-  const first = res?.data?.errors
-    ? Object.values(res.data.errors)[0]?.[0]
-    : undefined;
-  return first ?? res?.data?.message ?? 'Une erreur est survenue.';
-};
+
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
